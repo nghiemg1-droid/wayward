@@ -4,7 +4,7 @@
 
 Wayward is a REST API for tracking where your electronic devices are. Each device reports its GPS position to your account. When a device stays outside its home area for several consecutive readings, Wayward records an alert and notifies you through a webhook.
 
-**Status: work in progress.** The core loop works end to end: accounts, devices, location reporting, alert detection and notification. A dashboard and smarter "usual place" detection are next (see the roadmap).
+**Status:** deployed on Render with a Neon PostgreSQL database. The core loop works end to end: accounts, devices, location reporting, alert detection, notification and a map dashboard. Smarter "usual place" detection is next (see the roadmap).
 
 ## Features
 
@@ -32,7 +32,7 @@ When a ping arrives, the server stores it, asks `should_alert`, saves an `Alert`
 
 ## Tech stack
 
-Python 3.13, FastAPI, SQLAlchemy 2, SQLite, Pydantic, PyJWT, pwdlib (Argon2), httpx, pytest
+Python 3.13, FastAPI, SQLAlchemy 2, PostgreSQL (Neon, in production) and SQLite (local development and tests), Pydantic, PyJWT, pwdlib (Argon2), httpx, pytest, GitHub Actions
 
 ## Getting started
 
